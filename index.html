@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7f5">
+  <title>Tavinha Lib — sua biblioteca particular</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    :root{--bg:#fff8f6;--paper:#fffdfb;--rose:#b87589;--rose2:#d9aab5;--deep:#76515d;--muted:#9d8589;--line:#f0dfe1;--soft:#f9e9eb;--green:#78917b;--shadow:0 14px 40px rgba(117,75,88,.08)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 8% 0%,#fbeaec 0,transparent 27rem),var(--bg);color:#604b50;font-family:"DM Sans",sans-serif}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    .shell{max-width:1160px;margin:auto;padding:28px 24px 60px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+    .brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:16px;background:#f3dce1;display:grid;place-items:center;color:var(--deep);font-size:23px}
+    .brand h1{font:600 25px "Playfair Display",serif;margin:0;color:var(--deep)}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+    .topright{display:flex;align-items:center;gap:10px}.user-email{font-size:12px;color:var(--muted)}
+    .hero{background:linear-gradient(115deg,#f5e1e4,#fff0ef 65%,#f8e8e7);border:1px solid #f0dadd;border-radius:26px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"❀";position:absolute;right:8%;top:-42px;font-size:190px;color:rgba(184,117,137,.10);transform:rotate(-18deg)}
+    .eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .hero h2{font:600 clamp(28px,4vw,42px) "Playfair Display",serif;color:var(--deep);margin:10px 0}.hero p{margin:0;color:#98777e;max-width:520px;line-height:1.7;font-size:14px}
+    .hero-note{font:italic 17px "Playfair Display",serif;color:#a87986;z-index:1;white-space:nowrap}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 30px}
+    .stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:0 5px 20px rgba(117,75,88,.035)}
+    .stat .num{font:600 29px "Playfair Display",serif;color:var(--deep)}.stat .lbl{font-size:12px;color:var(--muted);margin-top:3px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.toolbar h3{font:600 25px "Playfair Display",serif;margin:0;color:var(--deep)}
+    .controls{display:flex;gap:9px;align-items:center}.search{width:210px}
+    input,select,textarea{background:#fffdfc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:#604b50;outline:none;width:100%}
+    input:focus,select:focus,textarea:focus{border-color:var(--rose2);box-shadow:0 0 0 3px #f7e7ea}
+    .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:13px;transition:.18s}.btn-primary{background:var(--rose);color:white;box-shadow:0 6px 15px #b8758930}.btn-primary:hover{background:#a96379;transform:translateY(-1px)}
+    .btn-light{background:#f8eaec;color:var(--deep)}.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}.tab{border:1px solid var(--line);background:#fffdfc;color:#987d83;border-radius:99px;padding:9px 15px;font-size:12px;font-weight:700}.tab.active{background:#f2dfe3;color:var(--deep);border-color:#edcfd6}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .book{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 24px rgba(117,75,88,.045);transition:.2s}.book:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .cover{height:205px;background:linear-gradient(145deg,#f5e3e5,#f9eeee);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .cover img{width:100%;height:100%;object-fit:cover}.cover-placeholder{text-align:center;padding:20px;color:#b17d8b}.cover-placeholder span{font-size:35px;display:block;margin-bottom:8px}.cover-placeholder b{font:600 17px "Playfair Display",serif}
+    .bookbody{padding:14px}.booktitle{font:600 17px "Playfair Display",serif;color:var(--deep);margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.author{font-size:11px;color:var(--muted);margin-bottom:12px}
+    .pill{display:inline-block;border-radius:99px;padding:5px 8px;font-size:10px;font-weight:700;background:#f8eaec;color:#a46779}.pill.reading{background:#edf2ea;color:#71876f}.pill.completed{background:#f5eee2;color:#a18454}
+    .progressrow{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:12px 0 6px}.track{height:6px;background:#f2e7e8;border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#d9aab5,#b87589);border-radius:9px}
+    .bookactions{display:flex;gap:7px;margin-top:13px}.bookactions button{flex:1;padding:8px 5px;font-size:11px}
+    .empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed #e8cfd4;border-radius:18px;background:#fffaf9}.empty .flower{font-size:36px}.empty h4{font:600 22px "Playfair Display",serif;color:var(--deep);margin:10px 0 5px}.empty p{font-size:13px;color:var(--muted)}
+    .overlay{position:fixed;inset:0;background:#3d29304d;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(570px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:22px;padding:25px;box-shadow:0 25px 80px #3d293033}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h3{font:600 25px "Playfair Display",serif;color:var(--deep);margin:0}.x{border:0;background:#f8eaec;color:var(--deep);width:34px;height:34px;border-radius:50%;font-size:18px}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#8c6c74}.field textarea{min-height:78px;resize:vertical}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .authwrap{min-height:100vh;display:grid;place-items:center;padding:22px}.auth{width:min(420px,100%);background:#fffdfb;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}.auth .brand{justify-content:center;margin-bottom:24px}.auth h2{text-align:center;font:600 27px "Playfair Display",serif;color:var(--deep);margin:0 0 7px}.auth p{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}.auth .field{margin:12px 0}.auth .btn{width:100%;margin-top:8px}.switch{text-align:center!important;margin:17px 0 0!important}.link{color:var(--rose);font-weight:700;cursor:pointer}
+    .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:13px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#604b50;color:white;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;z-index:10}.toast.show{display:block}
+    .footer{text-align:center;color:#b39a9f;font:italic 14px "Playfair Display",serif;margin-top:45px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.shell{padding:18px 14px 45px}.hero{padding:24px;display:block}.hero-note{display:block;margin-top:18px}.top{align-items:flex-start}.user-email{display:none}.toolbar{align-items:flex-start;flex-direction:column}.controls{width:100%}.search{flex:1;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:170px}.bookbody{padding:11px}.booktitle{font-size:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h2{font-size:32px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="overlay"></div>
+<script>
+(() => {
+  // Configure these two values in supabase-config.js (see README).
+  const CONFIG = window.TAVINHA_CONFIG || {};
+  const hasConfig = CONFIG.url && CONFIG.anonKey && !CONFIG.url.includes("SEU-PROJETO");
+  const supabase = hasConfig ? window.supabase.createClient(CONFIG.url, CONFIG.anonKey) : null;
+  const app = document.getElementById('app');
+  const modal = document.getElementById('modal');
+  const toastEl = document.getElementById('toast');
+  let user = null, books = [], filter = 'all', query = '', authMode = 'login';
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),2600)}
+  function statusLabel(s){return s==='reading'?'Estou lendo':s==='completed'?'Concluído':'Quero ler'}
+  function showAuth(){
+    app.innerHTML=`<div class="authwrap"><section class="auth"><div class="brand"><div class="brandmark">♡</div><div><h1>Tavinha Lib</h1><small>um cantinho de histórias</small></div></div><h2>${authMode==='login'?'Que bom ter você aqui':'Crie seu cantinho'}</h2><p>${authMode==='login'?'Entre na sua biblioteca particular e continue de onde parou.':'Sua coleção de histórias começa com um cadastro.'}</p>
+      <form id="authform"><div class="field"><label>E-mail</label><input name="email" type="email" placeholder="seuemail@exemplo.com" required autocomplete="email"></div><div class="field"><label>Senha</label><input name="password" type="password" placeholder="Pelo menos 6 caracteres" required minlength="6" autocomplete="${authMode==='login'?'current-password':'new-password'}"></div><button class="btn btn-primary" type="submit">${authMode==='login'?'Entrar na biblioteca':'Criar minha conta'}</button></form>
+      <p class="switch">${authMode==='login'?'Ainda não tem uma conta?':'Já tem uma conta?'} <span class="link" id="switchauth">${authMode==='login'?'Criar conta':'Fazer login'}</span></p>
+      <div class="notice">Se o cadastro pedir confirmação, verifique seu e-mail antes de entrar. Seus livros são privados e vinculados à sua conta.</div>
+    </section></div>`;
+    document.getElementById('switchauth').onclick=()=>{authMode=authMode==='login'?'signup':'login';showAuth()};
+    document.getElementById('authform').onsubmit=async e=>{e.preventDefault();if(!supabase){toast('Configure o Supabase seguindo o README.');return}
+      const fd=new FormData(e.target), email=fd.get('email'), password=fd.get('password');
+      const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Aguarde...';
+      const result=authMode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password});
+      btn.disabled=false;btn.textContent=authMode==='login'?'Entrar na biblioteca':'Criar minha conta';
+      if(result.error){toast(result.error.message);return}
+      if(authMode==='signup'&&!result.data.session){toast('Cadastro criado! Confira seu e-mail para confirmar a conta.');return}
+      user=result.data.user;await loadBooks();
+    };
+  }
+  function render(){
+    const counts={completed:books.filter(b=>b.status==='completed').length,reading:books.filter(b=>b.status==='reading').length,want:books.filter(b=>b.status==='want').length};
+    const shown=books.filter(b=>(filter==='all'||b.status===filter)&&(`${b.title} ${b.author||''}`).toLowerCase().includes(query.toLowerCase()));
+    app.innerHTML=`<main class="shell">
+      <header class="top"><div class="brand"><div class="brandmark">♡</div><div><h1>Tavinha Lib</h1><small>sua biblioteca particular</small></div></div><div class="topright"><span class="user-email">${esc(user.email)}</span><button class="btn btn-ghost" id="logout">Sair</button></div></header>
+      <section class="hero"><div><div class="eyebrow">✿ seu mundo de histórias</div><h2>Bem-vinda à sua biblioteca.</h2><p>Um lugar para guardar histórias, acompanhar cada página e celebrar todos os livros que fizeram parte da sua jornada.</p></div><div class="hero-note">“Cada livro, um novo universo.” ♡</div></section>
+      <section class="stats"><div class="stat"><div class="num">${books.length}</div><div class="lbl">Livros na estante</div></div><div class="stat"><div class="num">${counts.reading}</div><div class="lbl">Em andamento</div></div><div class="stat"><div class="num">${counts.completed}</div><div class="lbl">Já concluídos</div></div><div class="stat"><div class="num">${counts.want}</div><div class="lbl">Quero ler</div></div></section>
+      <div class="toolbar"><h3>Minha estante</h3><div class="controls"><input class="search" id="search" placeholder="Buscar livro ou autor..." value="${esc(query)}"><button class="btn btn-primary" id="add">＋ Adicionar livro</button></div></div>
+      <nav class="tabs">${[['all','Todos'],['reading','Estou lendo'],['completed','Concluídos'],['want','Quero ler']].map(([v,l])=>`<button class="tab ${filter===v?'active':''}" data-filter="${v}">${l}</button>`).join('')}</nav>
+      <section class="grid">${shown.length?shown.map(bookCard).join(''):`<div class="empty"><div class="flower">🌷</div><h4>${books.length?'Nenhum livro por aqui':'Sua estante está esperando por você'}</h4><p>${books.length?'Experimente mudar o filtro ou a busca.':'Adicione o primeiro livro para começar sua coleção.'}</p>${books.length?'':'<button class="btn btn-primary" id="emptyadd">Adicionar meu primeiro livro</button>'}</div>`}</section>
+      <div class="footer">Feito com carinho, para todas as histórias que ainda virão. ♡</div>
+    </main>`;
+    document.getElementById('logout').onclick=async()=>{await supabase.auth.signOut();user=null;books=[];showAuth()};
+    document.getElementById('add').onclick=()=>openBookModal();
+    document.getElementById('emptyadd')?.addEventListener('click',()=>openBookModal());
+    document.getElementById('search').oninput=e=>{query=e.target.value;render();const el=document.getElementById('search');el.focus();el.setSelectionRange(query.length,query.length)};
+    document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+    document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openBookModal(books.find(x=>x.id===b.dataset.edit)));
+    document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteBook(b.dataset.delete));
+    document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>quickPage(books.find(x=>x.id===b.dataset.page)));
+    document.querySelectorAll('[data-complete]').forEach(b=>b.onclick=()=>setStatus(b.dataset.complete,'completed'));
+  }
+  function bookCard(b){
+    const pct=b.total_pages?Math.min(100,Math.round((b.current_page/b.total_pages)*100)):0;
+    return `<article class="book"><div class="cover">${b.cover_url?`<img src="${esc(b.cover_url)}" alt="Capa de ${esc(b.title)}" onerror="this.remove()">`:`<div class="cover-placeholder"><span>❀</span><b>${esc(b.title)}</b></div>`}</div><div class="bookbody"><h4 class="booktitle">${esc(b.title)}</h4><div class="author">${esc(b.author||'Autoria não informada')}</div><span class="pill ${b.status}">${statusLabel(b.status)}</span>
+      ${b.status==='reading'?`<div class="progressrow"><span>Página ${b.current_page||0} de ${b.total_pages||'?'}</span><b>${pct}%</b></div><div class="track"><div class="fill" style="width:${pct}%"></div></div>`:''}
+      <div class="bookactions">${b.status==='reading'?`<button class="btn btn-light" data-page="${b.id}">Atualizar pág.</button>`:''}<button class="btn btn-ghost" data-edit="${b.id}">Editar</button>${b.status!=='completed'?`<button class="btn btn-light" data-complete="${b.id}" title="Marcar como concluído">✓</button>`:''}<button class="btn btn-ghost" data-delete="${b.id}" title="Excluir">×</button></div></div></article>`;
+  }
+  function openBookModal(book=null){
+    const b=book||{title:'',author:'',cover_url:'',total_pages:'',current_page:0,status:'want',genre:'',notes:''};
+    modal.innerHTML=`<div class="modal"><div class="modalhead"><h3>${book?'Editar livro':'Adicionar à estante'}</h3><button class="x" id="closemodal">×</button></div><form id="bookform"><div class="formgrid">
+      <div class="field full"><label>Título do livro *</label><input name="title" required value="${esc(b.title)}" placeholder="Nome do livro"></div>
+      <div class="field"><label>Autor(a)</label><input name="author" value="${esc(b.author||'')}" placeholder="Nome do autor"></div>
+      <div class="field"><label>Gênero</label><input name="genre" value="${esc(b.genre||'')}" placeholder="Romance, fantasia..."></div>
+      <div class="field full"><label>Link da capa (opcional)</label><input name="cover_url" type="url" value="${esc(b.cover_url||'')}" placeholder="https://..."></div>
+      <div class="field"><label>Total de páginas</label><input name="total_pages" type="number" min="1" value="${esc(b.total_pages||'')}" placeholder="Ex.: 320"></div>
+      <div class="field"><label>Página atual</label><input name="current_page" type="number" min="0" value="${esc(b.current_page||0)}"></div>
+      <div class="field full"><label>Status</label><select name="status"><option value="want" ${b.status==='want'?'selected':''}>Quero ler</option><option value="reading" ${b.status==='reading'?'selected':''}>Estou lendo</option><option value="completed" ${b.status==='completed'?'selected':''}>Concluído</option></select></div>
+      <div class="field full"><label>Anotações pessoais</label><textarea name="notes" placeholder="Trechos favoritos, pensamentos sobre a leitura...">${esc(b.notes||'')}</textarea></div>
+    </div><div class="modalfoot"><button type="button" class="btn btn-ghost" id="cancelmodal">Cancelar</button><button class="btn btn-primary" type="submit">Salvar livro ♡</button></div></form></div>`;
+    modal.classList.add('show');document.getElementById('closemodal').onclick=closeModal;document.getElementById('cancelmodal').onclick=closeModal;
+    document.getElementById('bookform').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const total=Number(fd.get('total_pages'))||null;let current=Number(fd.get('current_page'))||0;const status=fd.get('status');if(total&&current>total){toast('A página atual não pode ser maior que o total.');return}if(status==='completed'&&total)current=total;
+      const payload={user_id:user.id,title:fd.get('title').trim(),author:fd.get('author').trim()||null,genre:fd.get('genre').trim()||null,cover_url:fd.get('cover_url').trim()||null,total_pages:total,current_page:current,status,notes:fd.get('notes').trim()||null,updated_at:new Date().toISOString()};
+      const result=book?await supabase.from('books').update(payload).eq('id',book.id).eq('user_id',user.id):await supabase.from('books').insert(payload);
+      if(result.error){toast(result.error.message);return}closeModal();await loadBooks();toast('Livro salvo na sua biblioteca ♡');
+    };
+  }
+  function closeModal(){modal.classList.remove('show')}
+  async function quickPage(book){if(!book)return;const answer=prompt(`Em qual página você parou? (total: ${book.total_pages||'não informado'})`,book.current_page||0);if(answer===null)return;const page=Number(answer);if(!Number.isInteger(page)||page<0||(book.total_pages&&page>book.total_pages)){toast('Informe uma página válida.');return}const {error}=await supabase.from('books').update({current_page:page,status:'reading',updated_at:new Date().toISOString()}).eq('id',book.id).eq('user_id',user.id);if(error){toast(error.message);return}await loadBooks();toast('Progresso atualizado! ♡')}
+  async function setStatus(id,status){const {error}=await supabase.from('books').update({status,current_page:status==='completed'?undefined:undefined,updated_at:new Date().toISOString()}).eq('id',id).eq('user_id',user.id);if(error){toast(error.message);return}if(status==='completed'){const b=books.find(x=>x.id===id);if(b?.total_pages)await supabase.from('books').update({current_page:b.total_pages}).eq('id',id).eq('user_id',user.id)}await loadBooks();toast('Livro marcado como concluído! ♡')}
+  async function deleteBook(id){if(!confirm('Deseja excluir este livro da sua estante?'))return;const {error}=await supabase.from('books').delete().eq('id',id).eq('user_id',user.id);if(error){toast(error.message);return}await loadBooks();toast('Livro removido.')}
+  async function loadBooks(){const {data,error}=await supabase.from('books').select('*').order('updated_at',{ascending:false});if(error){toast(error.message);return}books=data||[];render()}
+  async function start(){if(!supabase){showAuth();toast('Falta configurar a conexão com o banco. Veja o README.');return}const {data}=await supabase.auth.getSession();user=data.session?.user||null;if(user)await loadBooks();else showAuth();supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)loadBooks();else showAuth()})}
+  start();
+})();
+</script>
+</body>
+</html>
